@@ -231,7 +231,7 @@ Un `Curso` tiene varias ediciones, y cada edición tiene sus propios datos (`fec
 ![](../../imgs/BD%20-%20BigER%20Debil%20Curso%20Edicion.png)
 
 **Caso 2 — Relaciones M:N "con historia" (con repetición).**
-Un `Profesor` imparte una `Asignatura` en varios cursos académicos: la misma pareja profesor-asignatura se repite, así que el atributo `curso` de la relación sería multivalor. **Solución**: "reificar" la relación en una **entidad débil histórica** (`Docencia`, con clave parcial `curso`).
+Un `Profesor` imparte una `Asignatura` en varios cursos académicos: la misma pareja profesor-asignatura se repite, así que el atributo `curso` de la relación sería multivalor. **Solución**: "reunificar" la relación en una **entidad débil histórica** (`Docencia`, con clave parcial `curso`).
 
 ![](../../imgs/BD%20-%20BigER%20Debil%20Docencia.png)
 
