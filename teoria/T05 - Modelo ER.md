@@ -913,7 +913,7 @@ Sin embargo, la clave para un diseño correcto es decidir de qué entidad o enti
 | entity Estudiante {<br>id_estudiante key<br>nombre<br>apellido_1<br>apellido_2<br>}<br><br>entity Tutor {<br>id_tutor key<br>nombre<br>apellido_1<br>apellido_2<br>}<br><br>==weak entity== Asignacion_Tutoria {<br>semestre ==partial-key==<br>}<br><br>==weak relationship== tiene_asignado {<br>Estudiante[1..1] -> Asignacion_Tutoria[0..N]<br>}<br><br>`relationship` es_realizada_por {<br>Asignacion_Tutoria[0..N] -> Tutor[1..1]<br>} | ![](../imgs/BD%20-%20BigER%20Debil%20Asignacion%20Tutoria.png) |
 
 ---
-### 5.5. Un caso especial: las entidades asociativas para relacionar una entidad con una  relación M:N.
+### 5.5. Un caso especial: las entidades asociativas para relacionar una entidad con una relación M:N.
 
 El modelo Entidad-Relación tiene una regla fundamental e inquebrantable: **una relación solo puede conectar entidades: es imposible que una relación conecte directamente con otra relación.** Un verbo no puede ser el sujeto de otra acción. Pero, en el modelado de datos, a veces nos encontramos que una interacción de **muchos-a-muchos (M:N) sin repetición** es tan importante que necesitamos conectarla con otras entidades.
 #### El Problema Guiado: Asignación de Competencias a Puestos de Trabajo
