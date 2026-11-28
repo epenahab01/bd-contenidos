@@ -1,0 +1,34 @@
+erdiagram Model
+notation = crowsfoot
+
+entity Profesor {
+    nif key
+    nombre
+    apellido_1
+    apellido_2
+}
+
+entity Asignatura {
+    codigo key
+    nombre
+}
+
+entity Aula {
+    id_aula key
+    nombre unique
+    ubicacion 
+}
+
+associative entity Encargo_Docente {}
+
+associative relationship imparte {
+    Profesor[1..1] -> Encargo_Docente[1..N]
+}
+
+associative relationship corresponde_a {
+    Asignatura[1..1] -> Encargo_Docente[1..N]
+}
+
+relationship se_imparte_en {
+    Encargo_Docente[0..N] -> Aula[0..1]
+}
