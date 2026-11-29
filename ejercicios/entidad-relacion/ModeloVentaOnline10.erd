@@ -1,0 +1,149 @@
+erdiagram Model
+notation = crowsfoot
+
+entity Cliente {
+    nif key
+    nombre_completo 
+    email 
+    contrasena_encriptada 
+}
+
+weak entity Direccion {
+    numero_direccion partial-key 
+    direccion
+}
+
+weak relationship tiene_direccion {
+    Cliente[1..1] -> Direccion[1..N]
+}
+
+entity Articulo {
+    referencia key
+    nombre 
+    descripcion 
+    stock 
+    precio 
+}
+
+entity Categoria {
+    codigo_categoria key 
+    nombre
+}
+
+relationship clasifica_a {
+    Categoria[1..N] -> Articulo[0..N]
+}
+
+relationship relacionado_con {
+    Articulo[0..N | "Similar_1"] -> Articulo[0..N | "Similar_2"]
+    grado_similitud
+}
+
+entity Proveedor {
+    cif key 
+    nombre 
+    email 
+    telefono 
+    cuenta 
+}
+
+relationship suministrado_por {
+    Articulo[1..N] -> Proveedor[1..1] 
+}
+
+entity Pedido {
+    numero_pedido key 
+    fecha 
+    hora 
+    estado 
+}
+
+hierarchy por_estado_pedido Pedido partial
+
+entity Pedido_Enviado extends por_estado_pedido {
+    numero_pedido key
+    fecha_envio 
+    hora_envio 
+}
+
+relationship realizado_por {
+    Cliente[1..1] -> Pedido[0..N]
+}
+
+relationship contiene {
+    Pedido[0..N] -> Articulo[1..N]
+    unidades 
+}
+
+relationship se_envia_a {
+    Pedido[0..N] -> Direccion[1..1]
+}
+
+entity Tipo_Envio {
+    codigo_envio key
+    nombre_tipo_envio unique
+    tarifa 
+}
+
+relationship asociado_a {
+    Pedido[0..N] -> Tipo_Envio[1..1]
+}
+
+entity Factura {
+    numero_factura key
+    fecha_emision 
+    importe_total 
+}
+
+relationship asociada_a {
+    Pedido[1..1] -> Factura[0..1]
+}
+
+entity Empleado {
+    nif unique 
+    nss key
+    nombre 
+    apellido_1 
+    apellido_2 
+    fecha_ingreso 
+    direccion 
+    telefono 
+}
+
+hierarchy por_tipo_empleado Empleado total disjoint
+
+entity Administrativo extends por_tipo_empleado {
+    nss key
+}
+
+entity Preparador_De_Pedido extends por_tipo_empleado {
+    nss key 
+    zona_almacen 
+}
+
+relationship asignado_a {
+    Pedido[1..N] -> Administrativo[1..1]
+}
+
+relationship preparado_por {
+    Pedido_Enviado[1..N] -> Preparador_De_Pedido[1..N]
+}
+
+weak entity Valoracion {
+    puntuacion 
+    opinion 
+    fecha partial-key
+    hora partial-key
+}
+
+relationship genera {
+    Factura[1..N] -> Administrativo[1..1]
+}
+
+relationship otorgada_a {
+    Valoracion[0..N] -> Articulo[1..1]
+}
+
+weak relationship realizada_por {
+    Cliente[1..1] -> Valoracion[0..N]
+}
